@@ -4,7 +4,7 @@ const width = 256;
 const height = 256;
 
 
-var gameArea = {
+var scene = {
     canvas : document.createElement("canvas"),
     start : function() {
         this.canvas.id = 'myCanvas';
@@ -12,27 +12,26 @@ var gameArea = {
         this.canvas.height = height;
         this.context = this.canvas.getContext("2d");
         document.body.insertBefore(this.canvas, document.body.childNodes[0]);
-        this.interval = setInterval(updateGameArea, 20);
+        this.interval = setInterval(updateScene, 20);
     },
     clear : function() {
         this.context.clearRect(0, 0, this.canvas.width, this.canvas.height);
     }
 }
 
+scene.start()
 
-// let image = new ImageData(width, height);
-
-const canvas = document.getElementById('myCanvas');
-const ctx = gameArea.context;
+const canvas = scene.canvas;
+const ctx = scene.context;
 const imageData = ctx.createImageData(canvas.width, canvas.height);
 const data = imageData.data;
 
 
 function populate() {
     for (let i = 0; i < data.length; i += 4) {
-        const L = Math.random() * 1;           // Lightness: 0 to 1
-        const C = Math.random() * 0;    // Chroma: 0 to ~0.32 (keeps most colors near sRGB gamut)
-        const H = Math.random() * 360;     // Hue: 0 to 360 degrees
+        const L = Math.random() * 1;    // Lightness: 0 to 1
+        const C = Math.random() * 0;    // Chroma: 0 to ~0.32 (keeps most colors near sRGB gamut; overwritten to grayscale)
+        const H = Math.random() * 360;  // Hue: 0 to 360 degrees
 
         const [r, g, b] = oklchToSrgb8(L, C, H);
 
@@ -84,8 +83,10 @@ function oklchToSrgb8(L, C, H) {
 
 
 function start() {
-    gameArea.start();
+    // scene.start();
     populate();
 }
 
-start();
+// start();
+
+populate();
