@@ -19,14 +19,29 @@ var gameArea = {
 }
 
 
-let image = new ImageData(width, height);
+// let image = new ImageData(width, height);
 
+// const canvas = document.getElementById('myCanvas');
+
+const ctx = gameArea.getContext('2d');
+const imageData = ctx.createImageData(canvas.width, canvas.height);
+const data = imageData.data;
 
 
 function populate() {
-    image.forEach(element => {
-        
-    });
+    for (let i = 0; i < data.length; i += 4) {
+        const L = Math.random() * 1;           // Lightness: 0 to 1
+        const C = Math.random() * 0;    // Chroma: 0 to ~0.32 (keeps most colors near sRGB gamut)
+        const H = Math.random() * 360;     // Hue: 0 to 360 degrees
+
+        const [r, g, b] = oklchToSrgb8(L, C, H);
+
+        data[i] = r;
+        data[i + 1] = g;
+        data[i + 2] = b;
+        data[i + 3] = 255;
+    }
+    ctx.putImageData(imageData, 0, 0);
 }
 
 function shuffle() {
@@ -34,17 +49,46 @@ function shuffle() {
 }
 
 
-function getGray() {
-    let r = (Math.random() * 256);
-    let g = (Math.random() * 256);
-    let b = (Math.random() * 256);
+function oklchToSrgb8(L, C, H) {
+  // 1. OKLCH to OKLab
+  const hRad = H * (Math.PI / 180);
+  const a = C * Math.cos(hRad);
+  const b = C * Math.sin(hRad);
+
+  // 2. OKLab to nonlinear LMS
+  const l_ = L + 0.3963377774 * a + 0.2158037573 * b;
+  const m_ = L - 0.1055613458 * a - 0.0638541728 * b;
+  const s_ = L - 0.0894841775 * a - 1.2914855480 * b;
+
+  // 3. Cube to get linear LMS
+  const l = l_ * l_ * l_;
+  const m = m_ * m_ * m_;
+  const s = s_ * s_ * s_;
+
+  // 4. Linear LMS to linear sRGB
+  const rLin = +4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s;
+  const gLin = -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s;
+  const bLin = -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s;
+
+  // 5. Gamma encode and clamp to [0, 255]
+  const to8Bit = (c) => {
+    const clamped = Math.min(1, Math.max(0, c));
+    const srgb = clamped <= 0.0031308
+      ? 12.92 * clamped
+      : 1.055 * Math.pow(clamped, 1 / 2.4) - 0.055;
+    return Math.round(srgb * 255);
+  };
+
+  return [to8Bit(rLin), to8Bit(gLin), to8Bit(bLin)];
 }
+
+
+function 
 
 
 function start() {
     gameArea.start();
+    populate();
 }
-
-
 
 start();
