@@ -83,9 +83,6 @@ function oklchToSrgb8(L, C, H) {
 }
 
 
-function 
-
-
 function start() {
     gameArea.start();
     populate();
