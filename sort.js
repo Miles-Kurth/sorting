@@ -1,5 +1,26 @@
 import Color from "https://colorjs.io/dist/color.js";
 
+async function logLatestCommit() {
+  const username = 'Miles-Kurth';
+  const repo = 'sorting';
+  const url = `https://github.com{username}/${repo}/commits?per_page=1`;
+
+  try {
+    const response = await fetch(url);
+    if (!response.ok) {
+      throw new Error(`GitHub API error: ${response.status}`);
+    }
+    const data = await response.json();
+    const latestMessage = data[0].commit.message;
+    console.log('Latest commit:', latestMessage);
+  } catch (error) {
+    console.error('Failed to fetch commit:', error);
+  }
+}
+logLatestCommit();
+
+
+
 const width = 512;
 const height = 512;
 
