@@ -83,6 +83,29 @@ function oklchToSrgb8(L, C, H) {
   return [to8Bit(rLin), to8Bit(gLin), to8Bit(bLin)];
 }
 
+
+document.addEventListener('keydown', (event) => {
+    if (event.repeat) return;
+
+    if (event.key === 'KeyO') {
+        console.log('O key was pressed!');
+        populate();
+    }
+});
+document.addEventListener('keydown', (event) => {
+    if (event.repeat) return;
+
+    if (event.key === 'KeyP') {
+        console.log('P key was pressed!');
+    }
+});
+
+populate();
+
+
+
+
+
 // function updateScene() {
 //     gameArea.clear();
 //     for (let r = 0; r < cardArray.length; r++){
@@ -93,11 +116,9 @@ function oklchToSrgb8(L, C, H) {
 //     updateGlobalHue();    
 // }
 
-function start() {
-    // scene.start();
-    populate();
-}
+// function start() {
+//     scene.start();
+//     populate();
+// }
 
 // start();
-
-populate();
