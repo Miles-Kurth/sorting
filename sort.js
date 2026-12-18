@@ -25,15 +25,16 @@ logLatestCommit();
 const width = 512;
 const height = 512;
 
-const shuffleButton = document.createElement('button');
-shuffleButton.textContent = 'SHUFFLE'; shuffleButton.type = 'button';
-shuffleButton.addEventListener('click', () => { shuffle(); });
-document.body.insertBefore(shuffleButton, document.body.childNodes[0]);
 
 const sortButton = document.createElement('button');
 sortButton.textContent = 'SORT'; sortButton.type = 'button';
 sortButton.addEventListener('click', () => { sort(); });
 document.body.insertBefore(sortButton, document.body.childNodes[0]);
+
+const shuffleButton = document.createElement('button');
+shuffleButton.textContent = 'SHUFFLE'; shuffleButton.type = 'button';
+shuffleButton.addEventListener('click', () => { shuffle(); });
+document.body.insertBefore(shuffleButton, document.body.childNodes[0]);
 
 
 var scene = {
