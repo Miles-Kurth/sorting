@@ -1,7 +1,7 @@
 import Color from "https://colorjs.io/dist/color.js";
 
-const width = 256;
-const height = 256;
+const width = 512;
+const height = 512;
 
 
 var scene = {
