@@ -3,7 +3,7 @@ import Color from "https://colorjs.io/dist/color.js";
 async function logLatestCommit() {
   const username = 'Miles-Kurth';
   const repo = 'sorting';
-  const url = `https://github.com/Miles-Kurth/sorting/commits?per_page=1`;
+  const url = `https://` + `https://github.com/Miles-Kurth/sorting/commits?per_page=1`;
 
   try {
     const response = await fetch(url);
