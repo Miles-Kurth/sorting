@@ -45,3 +45,6 @@ function start() {
     gameArea.start();
 }
 
+
+
+start();
