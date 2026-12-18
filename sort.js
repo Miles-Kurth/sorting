@@ -27,6 +27,13 @@ const imageData = ctx.createImageData(canvas.width, canvas.height);
 const data = imageData.data;
 
 
+const shuffleButton = document.createElement('button');
+shuffleButton.textContent = 'Dynamic Button';
+shuffleButton.type = 'button';
+shuffleButton.addEventListener('click', () => {
+  alert('Hello from JavaScript!');
+});
+document.body.appendChild(shuffleButton);
 
 
 function populate() {
