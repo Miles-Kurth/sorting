@@ -50,12 +50,12 @@ const data = imageData.data;
 
 
 const shuffleButton = document.createElement('button');
-shuffleButton.textContent = 'Dynamic Button';
-shuffleButton.type = 'button';
+shuffleButton.textContent = 'SHUFFLE'; shuffleButton.type = 'button';
 shuffleButton.addEventListener('click', () => {
-  alert('Hello from JavaScript!');
+    populate();
 });
-document.body.appendChild(shuffleButton);
+document.body.insertBefore(shuffleButton, document.body.childNodes[0]);
+// document.body.appendChild(shuffleButton);
 
 
 function populate() {
