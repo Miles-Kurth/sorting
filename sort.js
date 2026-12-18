@@ -23,7 +23,7 @@ var gameArea = {
 // let image = new ImageData(width, height);
 
 const canvas = document.getElementById('myCanvas');
-const ctx = canvas.getContext('2d');
+const ctx = gameArea.context;
 const imageData = ctx.createImageData(canvas.width, canvas.height);
 const data = imageData.data;
 
