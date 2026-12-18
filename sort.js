@@ -27,12 +27,12 @@ const height = 512;
 
 const shuffleButton = document.createElement('button');
 shuffleButton.textContent = 'SHUFFLE'; shuffleButton.type = 'button';
-shuffleButton.addEventListener('click', () => { populate(); });
+shuffleButton.addEventListener('click', () => { shuffle(); });
 document.body.insertBefore(shuffleButton, document.body.childNodes[0]);
 
 const sortButton = document.createElement('button');
 sortButton.textContent = 'SORT'; sortButton.type = 'button';
-sortButton.addEventListener('click', () => { populate(); });
+sortButton.addEventListener('click', () => { sort(); });
 document.body.insertBefore(sortButton, document.body.childNodes[0]);
 
 
@@ -62,7 +62,7 @@ const data = imageData.data;
 
 
 
-function populate() {
+function shuffle() {
     for (let i = 0; i < data.length; i += 4) {
         const L = Math.random() * 1;    // Lightness: 0 to 1
         const C = Math.random() * 0;    // Chroma: 0 to ~0.32 (keeps most colors near sRGB gamut; overwritten to grayscale)
@@ -78,8 +78,8 @@ function populate() {
     ctx.putImageData(imageData, 0, 0);
 }
 
-function shuffle() {
-
+function sort() {
+    console.log('TO-DO: sort');
 }
 
 
@@ -122,7 +122,7 @@ document.addEventListener('keydown', (event) => {
 
     if (event.key === 'KeyO') {
         console.log('O key was pressed!');
-        populate();
+        shuffle();
     }
 });
 document.addEventListener('keydown', (event) => {
@@ -133,7 +133,7 @@ document.addEventListener('keydown', (event) => {
     }
 });
 
-populate();
+shuffle();
 
 
 
@@ -151,7 +151,7 @@ populate();
 
 // function start() {
 //     scene.start();
-//     populate();
+//     shuffle();
 // }
 
 // start();
