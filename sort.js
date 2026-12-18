@@ -7,6 +7,7 @@ const height = 256;
 var gameArea = {
     canvas : document.createElement("canvas"),
     start : function() {
+        this.canvas.id = 'myCanvas';
         this.canvas.width = width;
         this.canvas.height = height;
         this.context = this.canvas.getContext("2d");
@@ -21,9 +22,8 @@ var gameArea = {
 
 // let image = new ImageData(width, height);
 
-// const canvas = document.getElementById('myCanvas');
-
-const ctx = gameArea.getContext('2d');
+const canvas = document.getElementById('myCanvas');
+const ctx = canvas.getContext('2d');
 const imageData = ctx.createImageData(canvas.width, canvas.height);
 const data = imageData.data;
 
