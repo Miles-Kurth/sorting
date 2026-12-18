@@ -12,7 +12,7 @@ var scene = {
         this.canvas.height = height;
         this.context = this.canvas.getContext("2d");
         document.body.insertBefore(this.canvas, document.body.childNodes[0]);
-        this.interval = setInterval(updateScene, 20);
+        // this.interval = setInterval(updateScene, 20);
     },
     clear : function() {
         this.context.clearRect(0, 0, this.canvas.width, this.canvas.height);
@@ -25,6 +25,8 @@ const canvas = scene.canvas;
 const ctx = scene.context;
 const imageData = ctx.createImageData(canvas.width, canvas.height);
 const data = imageData.data;
+
+
 
 
 function populate() {
@@ -81,6 +83,15 @@ function oklchToSrgb8(L, C, H) {
   return [to8Bit(rLin), to8Bit(gLin), to8Bit(bLin)];
 }
 
+// function updateScene() {
+//     gameArea.clear();
+//     for (let r = 0; r < cardArray.length; r++){
+//         for (let c = 0; c < cardArray[r].length; c++){
+//             cardArray[r][c].update();
+//         }
+//     }
+//     updateGlobalHue();    
+// }
 
 function start() {
     // scene.start();
