@@ -25,6 +25,16 @@ logLatestCommit();
 const width = 512;
 const height = 512;
 
+const shuffleButton = document.createElement('button');
+shuffleButton.textContent = 'SHUFFLE'; shuffleButton.type = 'button';
+shuffleButton.addEventListener('click', () => { populate(); });
+document.body.insertBefore(shuffleButton, document.body.childNodes[0]);
+
+const sortButton = document.createElement('button');
+sortButton.textContent = 'SORT'; sortButton.type = 'button';
+sortButton.addEventListener('click', () => { populate(); });
+document.body.insertBefore(sortButton, document.body.childNodes[0]);
+
 
 var scene = {
     canvas : document.createElement("canvas"),
@@ -49,13 +59,7 @@ const imageData = ctx.createImageData(canvas.width, canvas.height);
 const data = imageData.data;
 
 
-const shuffleButton = document.createElement('button');
-shuffleButton.textContent = 'SHUFFLE'; shuffleButton.type = 'button';
-shuffleButton.addEventListener('click', () => {
-    populate();
-});
-document.body.insertBefore(shuffleButton, document.body.childNodes[0]);
-// document.body.appendChild(shuffleButton);
+
 
 
 function populate() {
